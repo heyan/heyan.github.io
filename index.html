@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yan He's personal site showcasing research, publications, and contact information.">
-  <title>Yan He | Research & Publications</title>
+  <meta name="description" content="Yan He is an Assistant Professor of Cybersecurity at Park University. His research explores security in cyber-physical and embedded systems.">
+  <meta name="theme-color" content="#080d11">
+  <title>Yan He — Cybersecurity Researcher & Educator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
@@ -13,16 +14,15 @@
 <body>
   <header class="nav-shell">
     <div class="nav">
-      <div class="nav-brand">yan he</div>
+      <a class="nav-brand" href="#about" aria-label="Yan He home"><span class="brand-mark">Y<span>.</span></span><span>YAN HE</span></a>
       <nav class="nav-links">
         <a href="#about" class="nav-link">About</a>
-         <a href="#bio" class="nav-link">Bio</a>
          <a href="#publications" class="nav-link">Publications</a>
          <a href="#patents" class="nav-link">Patents</a>
-         <a href="#courses" class="nav-link">Courses</a>
+        <a href="#teaching" class="nav-link">Teaching</a>
          <a href="#contact" class="nav-link">Contact</a>
 
-        <a href="cv.pdf" class="nav-cta" target="_blank" rel="noopener noreferrer">CV</a>
+        <a href="cv.pdf" class="nav-cta" target="_blank" rel="noopener noreferrer">Resume <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -30,38 +30,46 @@
   <main class="page">
     <section id="about" class="section hero reveal">
       <div class="hero-text">
-        <p class="eyebrow">PhD Candidate · Computer Science</p>
+        <p class="eyebrow"><span class="status-dot"></span> Assistant Professor of Cybersecurity</p>
         <div class="hero-header">
           <div class="avatar">
             <img src="my.jpg" alt="Photo of Yan He" loading="lazy">
           </div>
-          <h1>Yan He</h1>
+          <h1>Yan He<span class="name-period">.</span></h1>
         </div>
-        <p class="lead"><span id="hero-type"></span></p>
+        <p class="lead">Securing the systems<br>that shape our <span>physical world.</span></p>
+        <p class="hero-role">Park University <span class="role-divider">/</span> Joined August 2026</p>
         <div class="hero-actions">
-          <a class="button primary" href="cv.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
+          <a class="button primary" href="#publications">Explore my research <span>↓</span></a>
+          <a class="button ghost" href="cv.pdf" target="_blank" rel="noopener noreferrer">View CV <span>↗</span></a>
         </div>
         <div id="bio" class="mini-bio glass-card">
           <p class="eyebrow">Bio</p>
-          <p class="muted bio-text">I am a Ph.D. student in the Department of Computer Science at the University of Oklahoma (OU), where I have been pursuing my doctoral studies under the supervision of Dr. Song Fang since 2023. I earned both my M.S. (2022) and B.Eng. (2019) degrees in Computer Science from OU.</p>
+          <p class="muted bio-text">I am an Assistant Professor of Cybersecurity at Park University, where I joined in August 2026. My work explores security and privacy in cyber-physical, embedded, and vision systems. I earned my Ph.D. and M.S. in Computer Science from the University of Oklahoma, and my B.Eng. from OU.</p>
         </div>
         <div class="chips">
           <p class="eyebrow chips-title">Research interests</p>
           <div class="chip-row">
             <span class="chip">Cybersecurity</span>
-            <span class="chip">Cyber-Physical & Embedded Systems</span>
-            <span class="chip">Computer Vision</span>
+            <span class="chip">Cyber-physical systems</span>
+            <span class="chip">Embedded & vision systems</span>
           </div>
         </div>
       </div>
       <div class="hero-panel reveal">
-        <div class="glass-card console" aria-label="Interactive terminal">
-          <div class="console-header">visitor@yanhe:~$</div>
+        <div class="glass-card console os-window" aria-label="Interactive research workstation">
+          <div class="console-header os-titlebar">
+            <div class="os-identity"><span class="os-mark">Y</span><span><strong>YANOS</strong><small>SECURE RESEARCH WORKSTATION</small></span></div>
+            <div class="window-controls" aria-label="Window controls"><button type="button" class="window-control minimize-window" aria-label="Minimize terminal">−</button><span class="window-control" aria-hidden="true">□</span><span class="window-control close-control" aria-hidden="true">×</span></div>
+          </div>
+          <div class="os-status"><span><i class="status-dot"></i> SYSTEM ONLINE</span><span>GUEST SESSION · WEB <time id="os-clock" aria-label="Local time">--:--</time></span></div>
+          <div class="os-terminal-label"><span><span class="terminal-led"></span> TERMINAL</span><span>yan@research:~</span></div>
           <div class="console-body">
             <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
             <form id="terminal-form" class="terminal-form" autocomplete="off">
               <span class="prompt">$</span>
-              <input id="terminal-input" class="terminal-input" type="text" name="command" placeholder="type 'help'" aria-label="Terminal command" autocomplete="off" maxlength="120" />
+              <input id="terminal-input" class="terminal-input" type="text" name="command" placeholder="Enter a command… (try help)" aria-label="Terminal command" autocomplete="off" maxlength="120" />
+              <button class="terminal-submit" type="submit" aria-label="Run command">↵</button>
             </form>
           </div>
         </div>
@@ -69,9 +77,15 @@
           <p class="eyebrow">Latest updates</p>
           <div class="timeline-list">
             <div class="timeline-item">
-              <div class="timeline-date">Oct 2025</div>
+              <div class="timeline-date">Aug 2026</div>
               <div class="timeline-body">
-                <h3>I am on the market for faculty roles!</h3>
+                <h3>Joined Park University as Assistant Professor of Cybersecurity</h3>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-date">Jul 2026</div>
+              <div class="timeline-body">
+                <h3>Our latest laser-based research was accepted to ACM CCS 2026 in the Netherlands</h3>
               </div>
             </div>
             <div class="timeline-item">
@@ -105,7 +119,7 @@
  
        <div class="pub-list glass-card">
          <ul>
-           <li class="pub-row">
+            <li class="pub-row">
              <div class="pub-thumb">
                <img src="NDSS.png" alt="NDSS 2026 thumbnail" loading="lazy">
              </div>
@@ -122,7 +136,7 @@
                 <p class="muted"><span class="author-highlight">Yan He</span>, Guanchong Huang, Song Fang</p>
 
                <div class="pub-actions">
-                 <span class="button disabled">PDF pending</span>
+                 <a class="button link" href="ndss.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
                </div>
              </div>
            </li>
@@ -132,7 +146,7 @@
              </div>
              <div class="pub-body">
                 <div class="pub-top">
-                  <span class="badge success">Accepted</span>
+                  <span class="badge success">Published</span>
                   <span class="tag">RAID 2025</span>
                   <span class="tag">Conference</span>
                   <span class="tag">22.06% AR</span>
@@ -143,7 +157,7 @@
                  <p class="muted">Guanchong Huang, <span class="author-highlight">Yan He</span>, Shangqing Zhao, Yi Wu, Song Fang</p>
 
                 <div class="pub-actions">
-                  <span class="button disabled">PDF pending</span>
+                  <a class="button link" href="RAID25.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
                 </div>
 
              </div>
@@ -263,14 +277,41 @@
         </div>
       </section>
 
-      <section id="courses" class="section reveal">
+      <section id="teaching" class="section reveal">
         <div class="section-header">
-          <p class="eyebrow">Course assisted at OU</p>
-          <p class="muted">Guiding labs, grading, and project support across core systems and applied CS.</p>
+          <p class="eyebrow">Courses</p>
+          <p class="muted">Park University · 2026, with previous teaching at the University of Oklahoma.</p>
         </div>
         <div class="course-list glass-card">
 
          <ul>
+           <li class="course-row">
+             <div class="course-icon">CS202</div>
+             <div class="course-body">
+               <div class="course-head">
+                 <h3>Secure Programming</h3>
+                 <span class="course-term">Fall 2026 · Park University</span>
+               </div>
+             </div>
+           </li>
+           <li class="course-row">
+             <div class="course-icon">CS365</div>
+             <div class="course-body">
+               <div class="course-head">
+                 <h3>Computer Networking</h3>
+                 <span class="course-term">Fall 2026 · Park University</span>
+               </div>
+             </div>
+           </li>
+           <li class="course-row">
+             <div class="course-icon">CS335</div>
+             <div class="course-body">
+               <div class="course-head">
+                 <h3>Introduction to Cybersecurity</h3>
+                 <span class="course-term">Fall 2026 · Park University</span>
+               </div>
+             </div>
+           </li>
            <li class="course-row">
              <div class="course-icon">ES</div>
              <div class="course-body">
@@ -355,7 +396,6 @@
             </a>
           </div>
         </div>
-        <a class="button primary" href="mailto:heyan@ou.edu">Start a conversation</a>
       </div>
     </section>
   </main>

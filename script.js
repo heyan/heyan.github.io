@@ -27,7 +27,7 @@ const PUBLICATIONS = [
     title: 'PhantomMotion: Laser-Based Motion Injection Attacks on Wireless Security Surveillance Systems',
     venue: 'NDSS 2026 (San Diego)',
     status: 'Accepted',
-    pdf: null,
+    pdf: 'ndss.pdf',
     note: 'Laser-based motion injection attacks on wireless security surveillance systems.'
   },
   {
@@ -68,6 +68,9 @@ const PUBLICATIONS = [
 ];
 
 const COURSES = [
+  'CS202 Secure Programming',
+  'CS365 Computer Networking',
+  'CS335 Introduction to Cybersecurity',
   'Embedded Systems',
   'Operating Systems',
   'Computer Security',
@@ -86,6 +89,7 @@ function appendLine(container, text, className) {
   line.textContent = text;
   container.appendChild(line);
   container.scrollTop = container.scrollHeight;
+  return line;
 }
 
 function publicationLines() {
@@ -140,10 +144,24 @@ function initTerminal() {
   const outputEl = document.getElementById('terminal-output');
   const form = document.getElementById('terminal-form');
   const input = document.getElementById('terminal-input');
+  const windowEl = document.querySelector('.os-window');
+  const minimizeButton = document.querySelector('.minimize-window');
+  const clockEl = document.getElementById('os-clock');
   if (!outputEl || !form || !input) return;
+
+  const history = [];
+  let historyIndex = 0;
+  let matrixTimer = null;
 
   const helpText = [
     "help                show available commands",
+    "neofetch            display workstation profile",
+    "matrix              run a tiny glyph animation",
+    "audit               inspect this page locally",
+    "stop                stop an animation",
+    "ls                  list workstation files",
+    "whoami              show the current guest profile",
+    "open <app>          launch profile, research, courses, contact, or cv",
     "about               brief bio",
     "contact             email, location, LinkedIn, Scholar",
     "cat contact.txt     print contact info",
@@ -157,9 +175,57 @@ function initTerminal() {
     "cv                  link to CV",
     "game                play a number guess (1-20)",
     "quit                exit game mode",
-    "theme <light|dark>  switch terminal/page theme",
     "clear               clear the terminal"
   ];
+
+  function runMatrix() {
+    if (matrixTimer) window.clearInterval(matrixTimer);
+    const glyphs = '01{}[]<>/\\|*+-';
+    const line = appendLine(outputEl, '', 'matrix-output');
+    let frame = 0;
+    const drawFrame = () => {
+      line.textContent = Array.from({ length: 5 }, () =>
+        Array.from({ length: 30 }, () => glyphs[Math.floor(Math.random() * glyphs.length)]).join('')
+      ).join('\n');
+      frame += 1;
+      if (frame >= 22) {
+        window.clearInterval(matrixTimer);
+        matrixTimer = null;
+        line.textContent += '\n[simulation complete]';
+      }
+    };
+    drawFrame();
+    matrixTimer = window.setInterval(drawFrame, 90);
+  }
+
+  function showNeofetch() {
+    [
+      '    __   __       YAN HE / CYBERSECURITY',
+      '   / /  / /       ───────────────────────',
+      '  / /__/ /        OS      YANOS 0.26',
+      ' /______/         ROLE    Assistant Professor',
+      '                  CAMPUS  Park University',
+      '                  FOCUS   Cyber-physical security',
+      '                  MODE    Guest session'
+    ].forEach((line) => appendLine(outputEl, line, 'system-info'));
+  }
+
+  function auditPage() {
+    const links = [...document.querySelectorAll('a[href]')];
+    const internalLinks = links.filter((link) => {
+      try { return new URL(link.href, window.location.href).origin === window.location.origin; }
+      catch { return false; }
+    }).length;
+    const externalLinks = links.length - internalLinks;
+    const images = document.querySelectorAll('img').length;
+    appendLine(outputEl, 'LOCAL PAGE AUDIT  /  read-only');
+    appendLine(outputEl, `Navigation links ........ ${links.length}`);
+    appendLine(outputEl, `Same-site links ......... ${internalLinks}`);
+    appendLine(outputEl, `External links .......... ${externalLinks}`);
+    appendLine(outputEl, `Image elements .......... ${images}`);
+    appendLine(outputEl, 'Network requests ........ 0');
+    appendLine(outputEl, 'Scope: current page DOM only.');
+  }
 
   function runCommand(raw) {
     const cmd = raw.trim();
@@ -181,20 +247,53 @@ function initTerminal() {
       case 'help':
         helpText.forEach(line => appendLine(outputEl, line));
         break;
-      case 'theme':
-        if (arg.toLowerCase() === 'dark') {
-          document.body.classList.add('theme-dark');
-          appendLine(outputEl, 'Theme set to dark.');
-        } else if (arg.toLowerCase() === 'light') {
-          document.body.classList.remove('theme-dark');
-          appendLine(outputEl, 'Theme set to light.');
+      case 'neofetch':
+        showNeofetch();
+        break;
+      case 'matrix':
+        runMatrix();
+        break;
+      case 'audit':
+        auditPage();
+        break;
+      case 'stop':
+        if (matrixTimer) {
+          window.clearInterval(matrixTimer);
+          matrixTimer = null;
+          appendLine(outputEl, 'Animation stopped.');
         } else {
-          appendLine(outputEl, "Usage: theme <light|dark>");
+          appendLine(outputEl, 'Nothing is running.');
         }
         break;
       case 'about':
-        appendLine(outputEl, 'Yan He — PhD candidate focusing on cybersecurity, cyber-physical systems, and computer vision.');
+        appendLine(outputEl, 'Yan He — Assistant Professor of Cybersecurity at Park University, since August 2026.');
+        appendLine(outputEl, 'Research: security and privacy in cyber-physical, embedded, and vision systems.');
         break;
+      case 'whoami':
+        appendLine(outputEl, 'guest — visitor session on yanhe.dev');
+        break;
+      case 'ls':
+        ['about.txt', 'publications/', 'courses/', 'contact.txt', 'cv.pdf'].forEach(item => appendLine(outputEl, item));
+        break;
+      case 'open': {
+        const apps = {
+          profile: ['about', 'Profile'],
+          research: ['publications', 'Research'],
+          courses: ['courses', 'Courses'],
+          contact: ['contact', 'Contact']
+        };
+        const app = apps[arg.toLowerCase()];
+        if (app) {
+          appendLine(outputEl, `Launching ${app[1]}…`);
+          runCommand(app[0]);
+        } else if (arg.toLowerCase() === 'cv') {
+          appendLine(outputEl, 'Launching CV…');
+          window.open('cv.pdf', '_blank', 'noopener');
+        } else {
+          appendLine(outputEl, 'Usage: open <profile|research|courses|contact|cv>');
+        }
+        break;
+      }
       case 'contact':
         appendContactLines(outputEl);
         break;
@@ -257,6 +356,8 @@ function initTerminal() {
         }
         break;
       case 'clear':
+        if (matrixTimer) window.clearInterval(matrixTimer);
+        matrixTimer = null;
         outputEl.innerHTML = '';
         break;
       default:
@@ -264,13 +365,47 @@ function initTerminal() {
     }
   }
 
-  appendLine(outputEl, "Welcome to my page! Type 'help' to explore this cute terminal.");
+  appendLine(outputEl, 'YANOS session ready. Type help to explore the workstation.');
+
+  minimizeButton?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    windowEl?.classList.add('is-minimized');
+  });
+  windowEl?.querySelector('.os-titlebar')?.addEventListener('click', (event) => {
+    if (event.target.closest('.window-controls')) return;
+    windowEl.classList.remove('is-minimized');
+  });
+
+  const updateClock = () => {
+    if (clockEl) clockEl.textContent = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' }).format(new Date());
+  };
+  updateClock();
+  window.setInterval(updateClock, 30000);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const value = input.value.slice(0, 120);
+    if (value.trim()) {
+      history.push(value);
+      historyIndex = history.length;
+    }
     runCommand(value);
     input.value = '';
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowUp' && history.length) {
+      event.preventDefault();
+      historyIndex = Math.max(0, historyIndex - 1);
+      input.value = history[historyIndex];
+    } else if (event.key === 'ArrowDown' && history.length) {
+      event.preventDefault();
+      historyIndex = Math.min(history.length, historyIndex + 1);
+      input.value = history[historyIndex] || '';
+    } else if (event.ctrlKey && event.key.toLowerCase() === 'l') {
+      event.preventDefault();
+      outputEl.replaceChildren();
+    }
   });
 }
 

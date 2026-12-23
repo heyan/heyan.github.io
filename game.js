@@ -399,5 +399,8 @@ function draw() {
 let before = 0;
 function frame(now) { tick(Math.min(.05, (now - before) / 1000)); before = now; draw(); requestAnimationFrame(frame); }
 
-game.load(0);
+// game.html#3 opens the third puzzle.
+const fromLink = () => LEVELS[location.hash.slice(1) - 1] ? location.hash.slice(1) - 1 : 0;
+addEventListener('hashchange', () => game.load(fromLink()));
+game.load(fromLink());
 requestAnimationFrame(now => { before = now; frame(now); });

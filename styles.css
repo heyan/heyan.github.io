@@ -74,7 +74,7 @@ main section { padding-top: clamp(48px, 6vw, 80px); }
 @keyframes hop { 50% { transform: translateY(-4px); } }
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 .term { margin-top: 2px; line-height: 1.45; }
-#log { max-height: min(260px, 40vh); padding-right: 10px; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
+#log { max-height: min(300px, 38vh); padding-right: 10px; overflow-y: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
 #log p { margin-bottom: 5px; white-space: pre-wrap; }
 #log .you { color: var(--hot); margin-top: 10px; }
 #log .you::before { content: "> "; }
@@ -84,8 +84,15 @@ main section { padding-top: clamp(48px, 6vw, 80px); }
 #cmd:focus { outline: none; }
 #ask:focus-within { border-color: var(--hot); }
 #cmd::placeholder { color: var(--soft); }
-.chips { display: flex; justify-content: space-between; }
-.chips button { color: var(--ink); text-decoration-thickness: 1px; }
+.chips { display: grid; justify-items: start; min-height: 108px; align-content: start; }
+.chips button { min-height: 36px; padding: 6px 0; color: var(--ink); text-align: left; white-space: normal; text-decoration-thickness: 1px; }
+@media (pointer: coarse) { .chips button { min-height: 44px; } }
+#log a { color: inherit; }
+#log a:hover { color: var(--hot); }
+#log .name { font-weight: 700; margin-top: 8px; }
+#log .code { padding: 8px 10px; border-radius: 4px; background: var(--bg); font: 12px/1.5 Consolas, "Courier New", monospace; }
+.papers li { transition: box-shadow .4s, background .4s; }
+.papers .found { background: var(--tint); box-shadow: 0 0 0 14px var(--tint); }
 .chips button:hover { color: var(--hot); }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; }
 .about > p { font-size: 21px; line-height: 1.45; }

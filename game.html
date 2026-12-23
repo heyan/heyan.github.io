@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game | Yan He</title>
+<meta name="description" content="Seven short puzzles, one for each of Yan He's papers on camera, sensor and VR security.">
+<meta name="theme-color" content="#0a0626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0626'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23d8352f'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ffe08a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="game.css">
+<script src="game.js" defer></script>
+</head>
+<body class="gamepage">
+
+<main>
+  <nav aria-label="Main">
+    <a href="index.html">Yan He</a>
+    <a href="index.html#papers">Papers</a>
+    <a href="game.html" aria-current="page">Game</a>
+  </nav>
+
+  <div class="play">
+    <div class="stage">
+      <canvas id="board" tabindex="0" role="application" aria-label="Game board. Use the arrow keys to move and hold space to press."></canvas>
+      <div id="controls"></div>
+    </div>
+    <div class="brief">
+      <h1 id="name"></h1>
+      <p id="venue" class="venue"></p>
+      <p id="task" class="task"></p>
+      <p id="status" role="status"></p>
+      <div id="result" hidden>
+        <p id="finding"></p>
+        <p><a id="paper">Read the paper</a></p>
+      </div>
+      <div class="buttons">
+        <button type="button" id="next" hidden>Next puzzle</button>
+        <button type="button" id="retry">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <ol id="levels" aria-label="Puzzles"></ol>
+  <p class="note">Simplified for play. Keyboard: arrow keys move, hold space to press.</p>
+</main>
+
+</body>
+</html>

@@ -1,405 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Yan He is an Assistant Professor of Cybersecurity at Park University. His research explores security in cyber-physical and embedded systems.">
-  <meta name="theme-color" content="#080d11">
-  <title>Yan He</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yan He</title>
+<meta name="description" content="Yan He is an Assistant Professor of Cybersecurity at Park University. His research explores security in cyber-physical and embedded systems.">
+<meta property="og:title" content="Yan He">
+<meta property="og:description" content="Assistant Professor of Cybersecurity at Park University. Security and privacy in cyber-physical, embedded, and vision systems.">
+<meta name="theme-color" content="#0a0626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0626'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23d8352f'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ffe08a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<script src="console.js" defer></script>
 </head>
 <body>
-  <header class="nav-shell">
-    <div class="nav">
-      <a class="nav-brand" href="#about" aria-label="Yan He home"><span class="brand-mark">Y<span>.</span></span><span>YAN HE</span></a>
-      <nav class="nav-links">
-        <a href="#about" class="nav-link">About</a>
-         <a href="#publications" class="nav-link">Publications</a>
-         <a href="#patents" class="nav-link">Patents</a>
-        <a href="#teaching" class="nav-link">Teaching</a>
-         <a href="#contact" class="nav-link">Contact</a>
 
-        <a href="cv.pdf" class="nav-cta" target="_blank" rel="noopener noreferrer">Resume <span>↗</span></a>
-      </nav>
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a href="#papers">Papers</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+    <a href="cv.pdf">CV</a>
+    <a href="game.html">Game</a>
+  </nav>
+  <div class="top">
+    <img class="me" src="me.jpg" alt="Yan He" width="160" height="160">
+    <div class="intro">
+      <h1>Yan He</h1>
+      <p>Assistant Professor of Cybersecurity<br>Park University</p>
     </div>
-  </header>
-
-  <main class="page">
-    <section id="about" class="section hero reveal">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="status-dot"></span> Assistant Professor of Cybersecurity</p>
-        <div class="hero-header">
-          <div class="avatar">
-            <img src="my.jpg" alt="Photo of Yan He" loading="lazy">
-          </div>
-          <h1>Yan He<span class="name-period">.</span></h1>
-        </div>
-        <p class="lead">Securing the systems<br>that shape our <span>physical world.</span></p>
-        <p class="hero-role">Park University <span class="role-divider">/</span> Joined August 2026</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#publications">Explore my research <span>↓</span></a>
-          <a class="button ghost" href="cv.pdf" target="_blank" rel="noopener noreferrer">View CV <span>↗</span></a>
-        </div>
-        <div id="bio" class="mini-bio glass-card">
-          <p class="eyebrow">Bio</p>
-          <p class="muted bio-text">I am an Assistant Professor of Cybersecurity at Park University, where I joined in August 2026. My work explores security and privacy in cyber-physical, embedded, and vision systems. I earned my Ph.D. and M.S. in Computer Science from the University of Oklahoma, and my B.Eng. from OU.</p>
-        </div>
-        <div class="chips">
-          <p class="eyebrow chips-title">Research interests</p>
-          <div class="chip-row">
-            <span class="chip">Cybersecurity</span>
-            <span class="chip">Cyber-physical systems</span>
-            <span class="chip">Embedded & vision systems</span>
-          </div>
-        </div>
+    <div class="sim" id="sim">
+      <div class="view" id="view">
+        <canvas id="scene" role="img" aria-label="Simulated thermal view of a front yard at night, with a house, a tree and a parked car. Moving the pointer heats the surfaces it crosses."></canvas>
       </div>
-      <div class="hero-panel reveal">
-        <div class="glass-card console os-window" aria-label="Interactive research workstation">
-          <div class="console-header os-titlebar">
-            <div class="os-identity"><span class="os-mark">Y</span><span><strong>YANOS</strong><small>SECURE RESEARCH WORKSTATION</small></span></div>
-            <div class="window-controls" aria-label="Window controls"><button type="button" class="window-control minimize-window" aria-label="Minimize terminal">−</button><span class="window-control" aria-hidden="true">□</span><span class="window-control close-control" aria-hidden="true">×</span></div>
-          </div>
-          <div class="os-status"><span><i class="status-dot"></i> SYSTEM ONLINE</span><span>GUEST SESSION · WEB <time id="os-clock" aria-label="Local time">--:--</time></span></div>
-          <div class="os-terminal-label"><span><span class="terminal-led"></span> TERMINAL</span><span>yan@research:~</span></div>
-          <div class="console-body">
-            <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
-            <form id="terminal-form" class="terminal-form" autocomplete="off">
-              <span class="prompt">$</span>
-              <input id="terminal-input" class="terminal-input" type="text" name="command" placeholder="Enter a command… (try help)" aria-label="Terminal command" autocomplete="off" maxlength="120" />
-              <button class="terminal-submit" type="submit" aria-label="Run command">↵</button>
-            </form>
-          </div>
-        </div>
-        <div class="glass-card timeline">
-          <p class="eyebrow">Latest updates</p>
-          <div class="timeline-list">
-            <div class="timeline-item">
-              <div class="timeline-date">Aug 2026</div>
-              <div class="timeline-body">
-                <h3>Joined Park University as Assistant Professor of Cybersecurity</h3>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Jul 2026</div>
-              <div class="timeline-body">
-                <h3>Our latest laser-based research was accepted to ACM CCS 2026 in the Netherlands</h3>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Sep 2025</div>
-              <div class="timeline-body">
-                <h3>PhantomMotion accepted to NDSS 2026</h3>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Aug 2025</div>
-              <div class="timeline-body">
-                <h3>MotionDecipher accepted to RAID 2025</h3>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-date">Oct 2024</div>
-              <div class="timeline-body">
-                <h3>I served as a committee member for CANSec 2024</h3>
-              </div>
-            </div>
-          </div>
-        </div>
+      <canvas id="volts" role="img" aria-label="Motion sensor voltage over time"></canvas>
+      <div class="state">
+        <strong id="state">Camera on standby</strong>
+        <button type="button" id="sweep">Sweep laser</button>
       </div>
-    </section>
+      <p>Your pointer is a laser. This is the idea behind <a href="ndss.pdf">PhantomMotion</a>.</p>
+    </div>
+  </div>
+</header>
 
-    <section id="publications" class="section reveal">
+<main>
+  <section class="about" id="about">
+    <p>I work on security and privacy in cyber-physical, embedded, and vision systems. I joined Park University in August 2026, after earning my Ph.D., M.S. and bachelor’s degrees at the University of Oklahoma.</p>
+    <div class="news">
+      <h2>News</h2>
+      <dl>
+        <div><dt>Aug 2026</dt><dd>Joined Park University as Assistant Professor of Cybersecurity</dd></div>
+        <div><dt>Jul 2026</dt><dd>CameraBlinder accepted to ACM CCS 2026 in the Netherlands</dd></div>
+        <div><dt>Sep 2025</dt><dd>PhantomMotion accepted to NDSS 2026</dd></div>
+        <div><dt>Aug 2025</dt><dd>MotionDecipher accepted to RAID 2025</dd></div>
+        <div><dt>Oct 2024</dt><dd>Served as a committee member for CANSec 2024</dd></div>
+      </dl>
+    </div>
+  </section>
 
-         <div class="section-header">
-           <p class="eyebrow">Publications</p>
-         </div>
- 
-       <div class="pub-list glass-card">
-         <ul>
-            <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="NDSS.png" alt="NDSS 2026 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-               <div class="pub-top">
-                 <span class="badge success">Accepted</span>
-                 <span class="tag">NDSS 2026</span>
-                 <span class="tag">Conference</span>
-                 <span class="tag">17.49% AR</span>
-               </div>
-                <h3>PhantomMotion: Laser-Based Motion Injection Attacks on Wireless Security Surveillance Systems</h3>
-                <p class="venue-line">The Network and Distributed System Security Symposium (NDSS 2026), pp. 1-18, 2026.</p>
-                <p class="venue-accept">(Acceptance Rate: 17.49%=113/646)</p>
-                <p class="muted"><span class="author-highlight">Yan He</span>, Guanchong Huang, Song Fang</p>
-
-               <div class="pub-actions">
-                 <a class="button link" href="ndss.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-               </div>
-             </div>
-           </li>
-           <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="RAID25.png" alt="RAID 2025 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-                <div class="pub-top">
-                  <span class="badge success">Published</span>
-                  <span class="tag">RAID 2025</span>
-                  <span class="tag">Conference</span>
-                  <span class="tag">22.06% AR</span>
-                </div>
-                 <h3>MotionDecipher: General Video-assisted Passcode Inference In Virtual Reality</h3>
-                 <p class="venue-line">The 28th International Symposium on Research in Attacks, Intrusions and Defenses (RAID 2025), pp. 298-313, 2025.</p>
-                 <p class="venue-accept">(Acceptance Rate: 22.06%=62/281)</p>
-                 <p class="muted">Guanchong Huang, <span class="author-highlight">Yan He</span>, Shangqing Zhao, Yi Wu, Song Fang</p>
-
-                <div class="pub-actions">
-                  <a class="button link" href="RAID25.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-                </div>
-
-             </div>
-           </li>
-           <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="TMC.png" alt="IEEE TMC 2023 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-               <div class="pub-top">
-                 <span class="badge">Published</span>
-                 <span class="tag">IEEE TMC 2023</span>
-                 <span class="tag">Journal</span>
-               </div>
-                 <h3>Precise wireless camera localization leveraging traffic-aided spatial analysis</h3>
-                 <p class="venue-line">IEEE Transactions on Mobile Computing (TMC), vol. 23, no. 6, pp. 7256-7269, June 2024.</p>
-                 <p class="muted"><span class="author-highlight">Yan He</span>, Qiuye He, Song Fang, Yao Liu</p>
-
-
-               <div class="pub-actions">
-                 <a class="button link" href="TMC.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-               </div>
-             </div>
-           </li>
-           <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="CCS.png" alt="CCS 2023 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-               <div class="pub-top">
-                 <span class="badge">Published</span>
-                 <span class="tag">CCS 2023</span>
-                 <span class="tag">Conference</span>
-                 <span class="tag">19.1% AR</span>
-               </div>
-                <h3>When free tier becomes free to enter: Identifying security cameras with no cloud subscription</h3>
-                <p class="venue-line">ACM Conference on Computer and Communications Security (ACM CCS 2023), Nov. 2023.</p>
-                <p class="venue-accept">(Acceptance Rate: 19.1%=234/1222)</p>
-                <p class="muted"><span class="author-highlight">Yan He</span>, Qiuye He, Song Fang, Yao Liu</p>
-
-               <div class="pub-actions">
-                 <a class="button link" href="CCS.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-               </div>
-             </div>
-           </li>
-           <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="MobiSys.png" alt="MobiSys 2021 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-               <div class="pub-top">
-                 <span class="badge">Published</span>
-                 <span class="tag">MobiSys 2021</span>
-                 <span class="tag">Conference</span>
-                 <span class="tag">21.7% AR</span>
-               </div>
-                <h3>MotionCompass: Pinpointing wireless cameras via motion-activated traffic</h3>
-                <p class="venue-line">ACM MobiSys, Mars, Solar System, Milky Way, Jun. 2021.</p>
-                <p class="venue-accept">(Acceptance Rate: 21.7%=36/166)</p>
-                <p class="muted"><span class="author-highlight">Yan He</span>, Qiuye He, Song Fang, Yao Liu</p>
-
-               <div class="pub-actions">
-                 <a class="button link" href="MobiSys.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-               </div>
-             </div>
-           </li>
-           <li class="pub-row">
-             <div class="pub-thumb">
-               <img src="MASS.png" alt="MASS 2020 thumbnail" loading="lazy">
-             </div>
-             <div class="pub-body">
-               <div class="pub-top">
-                 <span class="badge">Published</span>
-                 <span class="tag">MASS 2020</span>
-                 <span class="tag">Conference</span>
-                 <span class="tag">29.7% AR</span>
-               </div>
-                <h3>Virtual Step PIN Pad: Towards foot-input authentication using geophones</h3>
-                <p class="venue-line">IEEE MASS, Dec. 2020.</p>
-                <p class="venue-accept">(Acceptance Rate: 29.7%=65/219)</p>
-                <p class="muted"><span class="author-highlight">Yan He</span>, Hanyan Zhang, Edwin Yang, Song Fang</p>
-
-               <div class="pub-actions">
-                 <a class="button link" href="MASS.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-               </div>
-             </div>
-           </li>
-         </ul>
-       </div>
-      </section>
-
-      <section id="patents" class="section reveal">
-        <div class="section-header">
-          <p class="eyebrow">Patents</p>
-        </div>
-        <div class="patent-list glass-card">
-          <ul>
-            <li class="patent-row">
-              <div class="patent-head">
-                <span class="badge">US Patent</span>
-                <span class="tag">Provisional</span>
-                <span class="tag">63/356,211</span>
-              </div>
-              <h3>Method and Apparatus for Determining Locations of Wireless Cameras</h3>
-              <p class="patent-meta">Non-provisional application #: 18/341,567 (filed 2023; published)</p>
-            </li>
-            <li class="patent-row">
-              <div class="patent-head">
-                <span class="badge">US Patent</span>
-                <span class="tag">Provisional</span>
-                <span class="tag">Invention Disclosure No. 2024-042</span>
-              </div>
-              <h3>A Non-Intrusive Way to Identify Security Cameras with no Cloud Subscription</h3>
-              <p class="patent-meta">Status: provisional application</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="teaching" class="section reveal">
-        <div class="section-header">
-          <p class="eyebrow">Courses</p>
-          <p class="muted">Park University · 2026, with previous teaching at the University of Oklahoma.</p>
-        </div>
-        <div class="course-list glass-card">
-
-         <ul>
-           <li class="course-row">
-             <div class="course-icon">CS202</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Secure Programming</h3>
-                 <span class="course-term">Fall 2026 · Park University</span>
-               </div>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">CS365</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Computer Networking</h3>
-                 <span class="course-term">Fall 2026 · Park University</span>
-               </div>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">CS335</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Introduction to Cybersecurity</h3>
-                 <span class="course-term">Fall 2026 · Park University</span>
-               </div>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">ES</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Embedded Systems</h3>
-                 <span class="course-term">Fall 2022</span>
-               </div>
-               <p class="muted">Guided RTOS labs, peripheral drivers, timing analysis, and deploy-on-hardware checkouts.</p>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">OS</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Operating Systems</h3>
-                 <span class="course-term">SP 2023 · Fall 2022, 2023</span>
-               </div>
-               <p class="muted">Led recitations on CPU scheduling, synchronization primitives, paging/segmentation, and kernel tracing labs.</p>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">SEC</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Computer Security</h3>
-                 <span class="course-term">Fall 2020, 2021, 2024 · SP 2024, 2025</span>
-               </div>
-               <p class="muted">Ran labs on threat modeling, packet analysis, web/app hardening, and guided secure coding/code review sessions.</p>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">ML</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Machine Learning</h3>
-                 <span class="course-term">SP 2021</span>
-               </div>
-               <p class="muted">Supported students on model training workflows, validation/metrics, hyperparameter tuning, and project mentorship.</p>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">DB</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Database Management</h3>
-                 <span class="course-term">Fall 2025</span>
-               </div>
-               <p class="muted">Taught SQL labs, schema design and normalization, indexing strategies, and query plan performance tuning.</p>
-             </div>
-           </li>
-           <li class="course-row">
-             <div class="course-icon">CO</div>
-             <div class="course-body">
-               <div class="course-head">
-                 <h3>Computer Organization</h3>
-                 <span class="course-term">SP 2020</span>
-               </div>
-               <p class="muted">Facilitated logic design labs, pipelined CPU walkthroughs, and ISA fundamentals with hands-on simulation exercises.</p>
-             </div>
-           </li>
-         </ul>
-       </div>
-     </section>
- 
-     <section id="contact" class="section reveal">
-
-      <div class="contact-card glass-card">
+  <section id="papers">
+    <h2>Papers</h2>
+    <ol class="papers">
+      <li>
+        <p class="venue"><b>ACM CCS</b> 2026</p>
         <div>
-          <p class="eyebrow">Contact</p>
-          <div class="chips">
-            <a class="chip link-chip" href="mailto:heyan@ou.edu">
-              <span class="chip-icon">✉️</span>
-              <span>Email</span>
-            </a>
-            <a class="chip link-chip" href="https://www.linkedin.com/in/heyanok/" target="_blank" rel="noopener noreferrer">
-              <span class="chip-icon">💼</span>
-              <span>LinkedIn</span>
-            </a>
-            <a class="chip link-chip" href="https://scholar.google.com/citations?user=JjMvRJMAAAAJ" target="_blank" rel="noopener noreferrer">
-              <span class="chip-icon">📚</span>
-              <span>Google Scholar</span>
-            </a>
-          </div>
+          <h3>CameraBlinder: Blinding Wireless Security Cameras Using a Low-Power Laser</h3>
+          <p class="meta"><b>Yan He</b>, Guanchong Huang, Yao Liu, Song Fang. Acceptance rate 15.8% (191/1206)</p>
         </div>
-      </div>
-    </section>
-  </main>
+      </li>
+      <li>
+        <p class="venue"><b>NDSS</b> 2026</p>
+        <div>
+          <h3><a href="ndss.pdf">PhantomMotion: Laser-Based Motion Injection Attacks on Wireless Security Surveillance Systems</a></h3>
+          <p>Fakes motion with a laser from up to 120 meters away. Triggered all 18 security systems tested.</p>
+          <p class="meta"><b>Yan He</b>, Guanchong Huang, Song Fang. Acceptance rate 17.49% (113/646)</p>
+        </div>
+        <a class="thumb" href="ndss.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/NDSS.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="venue"><b>RAID</b> 2025</p>
+        <div>
+          <h3><a href="RAID25.pdf">MotionDecipher: General Video-assisted Passcode Inference In Virtual Reality</a></h3>
+          <p>Recovers PINs typed in VR from video of the hands and controllers.</p>
+          <p class="meta">Guanchong Huang, <b>Yan He</b>, Shangqing Zhao, Yi Wu, Song Fang. Pages 298–313. Acceptance rate 22.06% (62/281)</p>
+        </div>
+        <a class="thumb" href="RAID25.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/RAID25.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="venue"><b>IEEE TMC</b> 2024</p>
+        <div>
+          <h3><a href="TMC.pdf">Precise wireless camera localization leveraging traffic-aided spatial analysis</a></h3>
+          <p>Extends MotionCompass to cameras that are always active.</p>
+          <p class="meta"><b>Yan He</b>, Qiuye He, Song Fang, Yao Liu. Vol. 23, no. 6, pages 7256–7269</p>
+        </div>
+        <a class="thumb" href="TMC.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/TMC.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="venue"><b>ACM CCS</b> 2023</p>
+        <div>
+          <h3><a href="CCS.pdf">When free tier becomes free to enter: Identifying security cameras with no cloud subscription</a></h3>
+          <p>Tells from Wi-Fi traffic whether a camera is really saving video.</p>
+          <p class="meta"><b>Yan He</b>, Qiuye He, Song Fang, Yao Liu. Acceptance rate 19.1% (234/1222)</p>
+        </div>
+        <a class="thumb" href="CCS.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/CCS.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="venue"><b>MobiSys</b> 2021</p>
+        <div>
+          <h3><a href="MobiSys.pdf">MotionCompass: Pinpointing wireless cameras via motion-activated traffic</a></h3>
+          <p>Finds a hidden camera to within about 5 cm using a phone.</p>
+          <p class="meta"><b>Yan He</b>, Qiuye He, Song Fang, Yao Liu. Acceptance rate 21.7% (36/166)</p>
+        </div>
+        <a class="thumb" href="MobiSys.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/MobiSys.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+      <li>
+        <p class="venue"><b>IEEE MASS</b> 2020</p>
+        <div>
+          <h3><a href="MASS.pdf">Virtual Step PIN Pad: Towards foot-input authentication using geophones</a></h3>
+          <p>Enters a PIN by tapping a foot on the ground.</p>
+          <p class="meta"><b>Yan He</b>, Hanyan Zhang, Edwin Yang, Song Fang. Acceptance rate 29.7% (65/219)</p>
+        </div>
+        <a class="thumb" href="MASS.pdf" tabindex="-1" aria-hidden="true"><img src="thumbs/MASS.webp" alt="" width="480" height="320" loading="lazy"></a>
+      </li>
+    </ol>
+  </section>
 
-  <script src="script.js"></script>
+  <section class="pair">
+    <div id="teaching">
+      <h2>Teaching</h2>
+      <h3>Fall 2026, Park University</h3>
+      <ul>
+        <li>CS202 Secure Programming</li>
+        <li>CS335 Introduction to Cybersecurity</li>
+        <li>CS365 Computer Networking</li>
+      </ul>
+      <h3>Earlier, University of Oklahoma</h3>
+      <p>Computer Security, Operating Systems, Embedded Systems, Machine Learning, Database Management, Computer Organization</p>
+    </div>
+    <div id="patents">
+      <h2>Patents</h2>
+      <h3>Method and Apparatus for Determining Locations of Wireless Cameras</h3>
+      <p>US application 18/341,567, filed 2023, published. Provisional 63/356,211.</p>
+      <h3>A Non-Intrusive Way to Identify Security Cameras with no Cloud Subscription</h3>
+      <p>US provisional application. Invention Disclosure No. 2024-042.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <a class="mail" href="mailto:Yan.He@park.edu">Yan.He@park.edu</a>
+  <p>
+    <a href="https://scholar.google.com/citations?user=JjMvRJMAAAAJ" rel="noopener noreferrer">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/heyanok/" rel="noopener noreferrer">LinkedIn</a>
+    <a href="cv.pdf">CV</a>
+  </p>
+  <p class="note">This page sets no cookies and loads nothing from third parties. View source, it’s short.</p>
+</footer>
+
+<aside class="console" aria-label="Console">
+  <div id="panel" hidden>
+    <div class="hello"><h2>Ask this page</h2><button type="button" id="close">Close</button></div>
+    <div class="term">
+      <div id="log" role="log" aria-label="Console output" tabindex="0"></div>
+      <form id="ask" autocomplete="off">
+        <label for="cmd">&gt;</label>
+        <input id="cmd" type="text" maxlength="80" placeholder="Type a command" aria-label="Type a command" autocapitalize="none" spellcheck="false">
+      </form>
+      <div class="chips">
+        <button type="button">papers</button><button type="button">news</button><button type="button">contact</button><button type="button">laser</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" id="toggle" aria-label="Ask this page" aria-expanded="false" aria-controls="panel">
+      <svg id="cam" viewBox="0 0 64 64" width="68" height="68" aria-hidden="true">
+        <path d="M13 27h38v5a19 19 0 0 1-38 0Z" fill="#17103a"/>
+        <circle cx="21" cy="41.5" r="2" fill="#ff8f85"/><circle cx="43" cy="41.5" r="2" fill="#ff8f85"/>
+        <g id="pupil">
+          <g class="eye" fill="#fff"><rect x="22.5" y="31" width="5.5" height="9" rx="2.75"/><rect x="36" y="31" width="5.5" height="9" rx="2.75"/></g>
+          <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="smile" d="M21.5 37q3.5-5 7 0M35.5 37q3.5-5 7 0"/>
+            <path class="cross" d="M22 32.5l5.5 3.2-5.5 3.2M42 32.5l-5.5 3.2 5.5 3.2"/>
+          </g>
+          <path d="M30 41.5q2 2 4 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <rect x="9" y="15" width="46" height="14" rx="7" fill="#fff"/>
+        <circle class="rec" cx="47" cy="22" r="2.6" fill="#ff5a45"/>
+      </svg>
+  </button>
+</aside>
+
 </body>
 </html>

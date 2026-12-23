@@ -1,0 +1,38 @@
+/* The game is a night scene in both themes. */
+.gamepage { color-scheme: dark; --bg: #0a0626; --ink: #fff; --soft: #bdb8cc; --rule: #3a2f66; --hot: #ff7a5c; }
+.gamepage main { padding-block: 14px 48px; }
+.gamepage nav a:hover { color: #ffe08a; }
+.gamepage nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.play { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px 44px; padding-top: 24px; align-items: start; }
+#board { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: #17103a; touch-action: none; cursor: crosshair; }
+#controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+#controls:empty { display: none; }
+#controls button, .buttons button { min-height: 48px; padding: 0 14px; border-radius: 8px; background: #21174a; text-decoration: none; white-space: normal; }
+#controls button:hover, .buttons button:hover { background: #35266f; color: #fff; }
+#controls.pad { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#controls.pad button { padding: 0 2px; font-size: 16px; }
+.brief h1 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 8px; }
+.task { margin-top: 14px; font-size: 18px; }
+#status { min-height: 3.1em; margin-top: 14px; color: #ffe08a; }
+#result { margin-bottom: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+#result p + p { margin-top: 8px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.buttons #next { background: #ad9bf5; color: #14101f; font-weight: 700; }
+.buttons #next:hover { background: #c9bdf2; color: #14101f; }
+#levels { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+#levels button { width: 100%; min-height: 56px; padding: 6px 4px; border-top: 3px solid var(--rule); text-decoration: none; white-space: normal; font-size: 14px; line-height: 1.25; color: var(--soft); }
+#levels button:hover { color: #fff; }
+#levels button[aria-current] { border-color: #ffe08a; color: #fff; }
+#levels .solved button { border-color: #ad9bf5; }
+#levels .solved button::after { content: " ✓"; }
+.gamepage .note { margin-top: 18px; font-size: 14px; color: var(--soft); }
+@media (max-width: 860px) {
+  .play { grid-template-columns: minmax(0, 1fr); padding-top: 8px; gap: 16px; }
+  .brief { display: contents; }
+  .brief h1 { order: -4; margin: 0; }
+  .brief .venue { order: -3; margin-top: -12px; }
+  .brief .task { order: -2; margin: -6px 0 0; font-size: 17px; }
+  .stage { order: -1; }
+  #status { min-height: 1.6em; margin: 0; }
+  #levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
